@@ -1,0 +1,25 @@
+{
+  "name": "cst3144-cw1-m00909151-backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Fawaaz-Coder/CST3144-CW1-M00909151-BACKEND.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Fawaaz-Coder/CST3144-CW1-M00909151-BACKEND/issues"
+  },
+  "homepage": "https://github.com/Fawaaz-Coder/CST3144-CW1-M00909151-BACKEND#readme",
+  "dependencies": {
+    "express": "^5.3.0",
+    "mongodb": "^7.10.0"
+  }
+}
