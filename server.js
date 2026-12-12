@@ -25,3 +25,20 @@ app.use((req, res, next) => {
     console.log(`[${now.toISOString()} ${req.method} ${req.url} - IP: ${req.ip}]`);
     next();
 })
+
+app.use('/images', (req, res) => {
+    const fileName = req.url.split('?')[0];
+    const filePath = path.join(__dirname, 'images', fileName);
+
+    fs.stat(filePath, (err, fileInfo) => {
+        if (err) {
+            return res.status(404).json({ error: 'Image not found!' });
+        }
+
+        if (fileInfo.isFile()) {
+            res.sendFile(filePath);
+        } else {
+            res.status(404).json({ error: "Image file not found!" });
+        }
+    });
+});
