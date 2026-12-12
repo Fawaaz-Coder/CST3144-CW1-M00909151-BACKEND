@@ -122,6 +122,29 @@ async function startServer() {
             }
         });
 
+        app.get('/enrolment/:lessonid', async (req, res, next) => {
+            try {
+                const lessonId = req.params.lessonid;
+                const orders = await db.collection('order').find({}).toArray();
+                let count = 0;
 
+                orders.forEach((order) => {
+                    if (Array.isArray(order.lessonIDs)) {
+                        order.lessonIDs.forEach((id) => {
+                            if (String(id) === String(lessonId)) {
+                                count++;
+                            }
+                        });
+                    }
+                });
+
+                res.json({
+                    lessonId: lessonId,
+                    enrolment: count
+                });
+            } catch (err) {
+                next(err);
+            }
+        });
     }
 }
