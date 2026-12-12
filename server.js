@@ -146,5 +146,19 @@ async function startServer() {
                 next(err);
             }
         });
+
+        app.use((err, req, res, next) => {
+            console.error(err);
+            res.status(500).json({ error: 'Server Error' });
+        });
+
+        const port = 3000;
+        app.listen(port, () => {
+            console.log(`Express.js server is running at localhost:${port}`);
+        });
+    } catch (err) {
+        console.error("Error connecting to MongoDB: ", err);
     }
 }
+
+startServer();
