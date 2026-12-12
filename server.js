@@ -65,5 +65,40 @@ async function startServer() {
                 next(err);
             }
         });
+
+        app.get('/search', async (req, res, next) => {
+            try {
+                const query = (req.query.q || '').trim().toLowerCase();
+                const allLessons = await db.collection('lesson').find({}).toArray();
+
+                if (!query) {
+                    return res.json(allLessons);
+                }
+
+                const results = allLessons.filter((lesson) => {
+                    const topicMatch = (lesson.topic || '').toLowerCase().includes(query);
+                    const locationMatch = (lesson.location || '').toLowerCase().includes(query);
+                    const priceMatch = String(lesson.price).includes(query);
+                    const spaceMatch = String(lesson.space).includes(query);
+                    return topicMatch || locationMatch || priceMatch || spaceMatch;
+                });
+
+                res.json(results);
+            } catch (err) {
+                next(err);
+            }
+        });
+
+        app.post('/orders', async (req, res, next) => {
+            try {
+                const result = await db.collection('order').insertOne(req.body);
+                res.status(201).json({
+                    msg: 'success',
+                    insertedId: result.insertedId
+                });
+            } catch (err) {
+                next(err);
+            }
+        });
     }
 }
