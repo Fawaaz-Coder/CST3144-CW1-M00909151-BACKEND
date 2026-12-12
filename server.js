@@ -55,6 +55,15 @@ async function startServer() {
 
         app.get('/', (req, res) => {
             res.send('After school API is running...');
-        })
+        });
+
+        app.get('/lessons', async (req, res, next) => {
+            try {
+                const lessons = await db.collection('lesson').find({}).toArray();
+                res.json(lessons);
+            } catch (err) {
+                next(err);
+            }
+        });
     }
 }
