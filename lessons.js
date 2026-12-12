@@ -20,15 +20,15 @@ const initialLessons = [
         space: 4,
         icon: "fa-solid fa-book-open",
         image: "images/english.png",
-        teacher: { firstName: "Sarah", lastName: "Jenkins" }
+        teacher: { firstName: "David", lastName: "Miller" }
     },
     {
         topic: "Web Development",
         location: "Jumeirah",
         price: 95,
         space: 3,
-        icon: "fa-solid fa-flask",
-        image: "images/science.png",
+        icon: "fa-solid fa-globe",
+        image: "images/webdev.png",
         teacher: { firstName: "Dr Chinnu", lastName: "George" }
     },
     {
@@ -36,8 +36,8 @@ const initialLessons = [
         location: "Al Barsha",
         price: 110,
         space: 2,
-        icon: "fa-solid fa-music",
-        image: "images/music.png",
+        icon: "fa-solid fa-java",
+        image: "images/java.png",
         teacher: { firstName: "Santhosh", lastName: "Menon" }
     },
     {
@@ -45,8 +45,8 @@ const initialLessons = [
         location: "Knowledge Park",
         price: 75,
         space: 4,
-        icon: "fa-solid fa-palette",
-        image: "images/art.png",
+        icon: "fa-solid fa-brain",
+        image: "images/ai.png",
         teacher: { firstName: "Dr Maha", lastName: "Saadeh" }
     },
     {
@@ -81,9 +81,9 @@ const initialLessons = [
         location: "Carama",
         price: 65,
         space: 4,
-        icon: "fa-solid fa-mask-theater",
+        icon: "fa-solid fa-masks-theater",
         image: "images/drama.png",
-        teacher: { firstName: "Emily", lastName: "Watson" }
+        teacher: { firstName: "Robert", lastName: "Taylor" }
     },
     {
         topic: "Chess",
@@ -99,8 +99,8 @@ const initialLessons = [
         location: "Dubai Hills Estate",
         price: 115,
         space: 5,
-        icon: "fa-solid fa-laptop-code",
-        image: "images/coding.png",
+        icon: "fa-solid fa-briefcase",
+        image: "images/entrepreneurship.png",
         teacher: { firstName: "Fawaaz", lastName: "Shaikh" }
     },
     {
@@ -110,7 +110,7 @@ const initialLessons = [
         space: 2,
         icon: "fa-solid fa-medal",
         image: "images/gymnastics.png",
-        teacher: { firstName: "Miguel", lastName: "Tope" }
+        teacher: { firstName: "Fawaaz", lastName: "Shaikh" }
     }
 ];
 
