@@ -18,4 +18,10 @@ app.use((req, res, next) => {
     }
 
     next();
+});
+
+app.use((req, res, next) => {
+    const now = new Date();
+    console.log(`[${now.toISOString()} ${req.method} ${req.url} - IP: ${req.ip}]`);
+    next();
 })
