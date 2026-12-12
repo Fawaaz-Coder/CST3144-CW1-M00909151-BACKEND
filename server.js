@@ -100,5 +100,28 @@ async function startServer() {
                 next(err);
             }
         });
+
+        app.put('/lessons/:id', async (req, res, next) => {
+            try {
+                const id = req.params.id;
+                if (!ObjectId.isValid(id)) {
+                    return res.status(400).json({ error: 'Invalid Lesson ID format' });
+                }
+
+                const updateData = { ...req.body };
+                delete updateData._id;
+
+                const result = await db.collection('lesson').updateOne(
+                    { _id: new ObjectId(id) },
+                    { $set: updateData },
+                );
+
+                res.json(result.matchedCount === 1 ? { msg: 'success' } : { msg: 'error' });
+            } catch (err) {
+                next(err);
+            }
+        });
+
+
     }
 }
