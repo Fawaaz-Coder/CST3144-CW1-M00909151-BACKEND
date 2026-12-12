@@ -95,15 +95,6 @@ const initialLessons = [
         teacher: { firstName: "Robert", lastName: "Taylor" }
     },
     {
-        topic: "Web Development",
-        location: "Jumeirah",
-        price: 95,
-        space: 3,
-        icon: "fa-solid fa-flask",
-        image: "images/science.png",
-        teacher: { firstName: "Dr Chinnu", lastName: "George" }
-    },
-    {
         topic: "Entrepreneurship",
         location: "Dubai Hills Estate",
         price: 115,
