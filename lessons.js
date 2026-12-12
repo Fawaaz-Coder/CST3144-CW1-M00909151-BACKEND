@@ -123,3 +123,26 @@ const initialLessons = [
     }
 ];
 
+async function seedDatabase() {
+    try {
+        await client.connect();
+        console.log('Connected to MongoDB');
+        const db = client.db('afterschool');
+
+        await db.collection('lesson').deleteMany({});
+        const result = await db.collection('lesson').insertMany(initialLessons);
+        console.log(`Inserted ${result.insertedCount} lessons into 'afterschool.lesson'`);
+
+        const orderCount = await db.collection('order').countDocuments();
+        if (orderCount === 0) {
+            await db.createCollection('order');
+            console.log("Created afterschool.order collection");
+        }
+    } catch (err) {
+        console.log('Error seeding the database: ', err);
+    } finally {
+        await client.close();
+    }
+}
+
+seedDatabase();
