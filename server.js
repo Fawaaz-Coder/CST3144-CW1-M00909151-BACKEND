@@ -42,3 +42,19 @@ app.use('/images', (req, res) => {
         }
     });
 });
+
+const uri = "mongodb+srv://innovationsnextcore_db_user:m3tYfUc8NtzxDJqC@cluster0.ym8row8.mongodb.net/";
+const client = new MongoClient(uri);
+let db;
+
+async function startServer() {
+    try {
+        await client.connect();
+        console.log('Connected successfully to MongoDB');
+        db = client.db('afterschool');
+
+        app.get('/', (req, res) => {
+            res.send('After school API is running...');
+        })
+    }
+}
