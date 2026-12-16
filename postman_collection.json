@@ -1,0 +1,189 @@
+{
+  "info": {
+    "_postman_id": "cst3144-cw1-m00909151-after-school",
+    "name": "CST3144 After School API (Render)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET Root Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://m00909151-after-school.onrender.com/",
+          "protocol": "https",
+          "host": [
+            "m00909151-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET All Lessons",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://m00909151-after-school.onrender.com/lessons",
+          "protocol": "https",
+          "host": [
+            "m00909151-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "lessons"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET Search Lessons",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://m00909151-after-school.onrender.com/search?q=math",
+          "protocol": "https",
+          "host": [
+            "m00909151-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "math"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "POST Create Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Fawaaz Shaikh\",\n  \"phone\": \"+971501234567\",\n  \"lessonIDs\": [\"6b1ce9902b17e64fb0e9ab0c\"],\n  \"space\": 1,\n  \"address\": \"Knowledge Park\",\n  \"city\": \"Dubai\",\n  \"state\": \"Dubai\",\n  \"zip\": \"00000\",\n  \"gift\": \"Do not send as a gift\",\n  \"method\": \"Home\"\n}"
+        },
+        "url": {
+          "raw": "https://m00909151-after-school.onrender.com/orders",
+          "protocol": "https",
+          "host": [
+            "m00909151-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "orders"
+          ]
+        }
+      }
+    },
+    {
+      "name": "PUT Update Lesson Space",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"space\": 5\n}"
+        },
+        "url": {
+          "raw": "https://m00909151-after-school.onrender.com/lessons/6b1ce9902b17e64fb0e9ab0c",
+          "protocol": "https",
+          "host": [
+            "m00909151-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "lessons",
+            "6b1ce9902b17e64fb0e9ab0c"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET Enrolment Count",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://m00909151-after-school.onrender.com/enrolment/6b1ce9902b17e64fb0e9ab0c",
+          "protocol": "https",
+          "host": [
+            "m00909151-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "enrolment",
+            "6b1ce9902b17e64fb0e9ab0c"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET Lesson Image",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://m00909151-after-school.onrender.com/images/math.png",
+          "protocol": "https",
+          "host": [
+            "m00909151-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "images",
+            "math.png"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET Missing Image (404 Test)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://m00909151-after-school.onrender.com/images/nonexistent.png",
+          "protocol": "https",
+          "host": [
+            "m00909151-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "images",
+            "nonexistent.png"
+          ]
+        }
+      }
+    }
+  ]
+}
