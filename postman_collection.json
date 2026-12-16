@@ -97,6 +97,26 @@
       }
     },
     {
+      "name": "GET Orders by Lesson ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://m00909151-after-school.onrender.com/orders/6b1ce9902b17e64fb0e9ab0c",
+          "protocol": "https",
+          "host": [
+            "m00909151-after-school",
+            "onrender",
+            "com"
+          ],
+          "path": [
+            "orders",
+            "6b1ce9902b17e64fb0e9ab0c"
+          ]
+        }
+      }
+    },
+    {
       "name": "PUT Update Lesson Space",
       "request": {
         "method": "PUT",

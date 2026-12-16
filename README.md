@@ -26,6 +26,7 @@ This repo contains the Node.js and Express.js server that connects to **MongoDB 
 - **`GET /lessons`**: Queries `db.collection('lesson').find({}).toArray()` and returns all lessons as JSON.
 - **`GET /search?q=...`** *(Challenge Task)*: Reads `req.query.q`, fetches lessons, and filters case-insensitively across `topic`, `location`, `price`, and `space`.
 - **`POST /orders`**: Inserts `req.body` into `db.collection('order')` using `insertOne()` and responds with HTTP `201` and `{ msg: 'success', insertedId }`.
+- **`GET /orders/:lessonId`**: Queries `db.collection('order').find({ lessonIDs: lessonId }).toArray()` and returns all orders that include the given lesson ID.
 - **`PUT /lessons/:id`**: Validates the `:id` parameter using `ObjectId.isValid()`, removes `_id` from the update payload, and updates the matching lesson in MongoDB using `updateOne()` with `$set` (used after checkout to update remaining `space`).
 
 ## Project Structure

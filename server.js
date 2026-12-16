@@ -101,6 +101,16 @@ async function startServer() {
             }
         });
 
+        app.get('/orders/:lessonId', async (req, res, next) => {
+            try {
+                const lessonId = req.params.lessonId;
+                const orders = await db.collection('order').find({ lessonIDs: lessonId }).toArray();
+                res.json(orders);
+            } catch (err) {
+                next(err);
+            }
+        });
+
         app.put('/lessons/:id', async (req, res, next) => {
             try {
                 const id = req.params.id;
