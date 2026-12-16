@@ -126,26 +126,6 @@
       }
     },
     {
-      "name": "GET Enrolment Count",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "https://m00909151-after-school.onrender.com/enrolment/6b1ce9902b17e64fb0e9ab0c",
-          "protocol": "https",
-          "host": [
-            "m00909151-after-school",
-            "onrender",
-            "com"
-          ],
-          "path": [
-            "enrolment",
-            "6b1ce9902b17e64fb0e9ab0c"
-          ]
-        }
-      }
-    },
-    {
       "name": "GET Lesson Image",
       "request": {
         "method": "GET",

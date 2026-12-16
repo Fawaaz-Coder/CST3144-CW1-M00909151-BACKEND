@@ -27,7 +27,6 @@ This repo contains the Node.js and Express.js server that connects to **MongoDB 
 - **`GET /search?q=...`** *(Challenge Task)*: Reads `req.query.q`, fetches lessons, and filters case-insensitively across `topic`, `location`, `price`, and `space`.
 - **`POST /orders`**: Inserts `req.body` into `db.collection('order')` using `insertOne()` and responds with HTTP `201` and `{ msg: 'success', insertedId }`.
 - **`PUT /lessons/:id`**: Validates the `:id` parameter using `ObjectId.isValid()`, removes `_id` from the update payload, and updates the matching lesson in MongoDB using `updateOne()` with `$set` (used after checkout to update remaining `space`).
-- **`GET /enrolment/:lessonid`** *(Challenge Task)*: Loops through `order.lessonIDs` in the `order` collection to count and return the total enrolment for a given lesson ID.
 
 ## Project Structure
 - `server.js` - Express server setup, all middleware functions, MongoDB Atlas connection, and REST API routes (`process.env.PORT || 3000` for Render deployment)
